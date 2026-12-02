@@ -23,6 +23,12 @@ TRIES=0
 while true
 do
   read GUESS
+  if [[ ! $GUESS =~ ^[0-9]+$ ]]
+  then
+    echo "That is not an integer, guess again:"
+    continue
+  fi
+
   TRIES=$(( TRIES + 1 ))
 
   if (( GUESS > SECRET_NUMBER ))
