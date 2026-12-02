@@ -42,4 +42,6 @@ do
   fi
 done
 
+$PSQL "UPDATE users SET games_played = games_played + 1, best_game = CASE WHEN best_game IS NULL OR $TRIES < best_game THEN $TRIES ELSE best_game END WHERE username='$USERNAME'" > /dev/null
+
 echo "You guessed it in $TRIES tries. The secret number was $SECRET_NUMBER. Nice job!"
