@@ -16,3 +16,24 @@ else
   IFS="|" read GAMES_PLAYED BEST_GAME <<< "$USER_INFO"
   echo "Welcome back, $USERNAME! You have played $GAMES_PLAYED games, and your best game took $BEST_GAME guesses."
 fi
+
+echo "Guess the secret number between 1 and 1000:"
+TRIES=0
+
+while true
+do
+  read GUESS
+  TRIES=$(( TRIES + 1 ))
+
+  if (( GUESS > SECRET_NUMBER ))
+  then
+    echo "It's lower than that, guess again:"
+  elif (( GUESS < SECRET_NUMBER ))
+  then
+    echo "It's higher than that, guess again:"
+  else
+    break
+  fi
+done
+
+echo "You guessed it in $TRIES tries. The secret number was $SECRET_NUMBER. Nice job!"
